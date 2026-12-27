@@ -38,7 +38,7 @@ footer{text-align:center;font-size:13px;color:var(--dim);padding:20px}
 .loc{text-align:center;color:var(--dim);font-size:14px;margin-top:12px}.more{margin-top:14px}
 .btn.solid{background:var(--blue);border-color:var(--blue);color:var(--card);font-size:14px}
 @media print{header,.btns,#cv-section,.contact .btns{display:none}}
-:root,:root[data-theme]{color-scheme:dark;--bg:#000;--card:#06110a;--ink:#d6ffe0;--dim:#7fbf91;--line:#14431f;--blue:#00ff66;--hero:#000}
+:root,:root[data-theme]{color-scheme:dark;--bg:#000;--card:#06110a;--ink:#00ff66;--dim:#4fd97f;--line:#14431f;--blue:#00ff66;--hero:#000}
 body{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace}
 .hero,.contact{background:linear-gradient(#00ff660d 1px,transparent 1px) 0 0/100% 4px,#000;border-bottom:1px solid var(--line)}
 .hero h1{color:var(--blue);text-shadow:0 0 14px #00ff6699}.hero p{color:var(--dim)}
@@ -46,6 +46,7 @@ h2::before{content:'> ';color:var(--blue);direction:ltr;unicode-bidi:isolate}
 .logo::after{content:'_';color:var(--blue);animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:0}}
 .btn{border-color:var(--blue);color:var(--blue);border-radius:3px}.btn.main,.btn.solid{background:var(--blue);color:#000}
 .card,.stats,.chips span{border-radius:3px}.card:hover{border-color:var(--blue);box-shadow:0 0 16px #00ff6633}
+html{scrollbar-color:#00ff66 #000}
 @media(prefers-reduced-motion:reduce){.logo::after{animation:none}}
 @media print{:root,:root[data-theme]{--bg:#fff;--card:#fff;--ink:#000;--dim:#333;--line:#ccc;--blue:#06602a}.hero,.contact{background:#fff;color:#000}.hero h1{text-shadow:none}}
 
