@@ -4,8 +4,6 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f8fb;--card:#fff;--ink:#0f1b2d;--dim:#52617a;--line:#dde3ee;--blue:#1557d6;--hero:#0b1f44}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a111f;--card:#111b2e;--ink:#e8eefc;--dim:#9dabc6;--line:#22304a;--blue:#6ea0ff;--hero:#0e2552}}
-:root[data-theme=dark]{--bg:#0a111f;--card:#111b2e;--ink:#e8eefc;--dim:#9dabc6;--line:#22304a;--blue:#6ea0ff;--hero:#0e2552}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
 a{color:var(--blue);text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #f5b83d;outline-offset:2px}
@@ -38,7 +36,7 @@ footer{text-align:center;font-size:13px;color:var(--dim);padding:20px}
 .loc{text-align:center;color:var(--dim);font-size:14px;margin-top:12px}.more{margin-top:14px}
 .btn.solid{background:var(--blue);border-color:var(--blue);color:var(--card);font-size:14px}
 @media print{header,.btns,#cv-section,.contact .btns{display:none}}
-:root,:root[data-theme]{color-scheme:dark;--bg:#000;--card:#06110a;--ink:#00ff66;--dim:#4fd97f;--line:#14431f;--blue:#00ff66;--hero:#000}
+:root{color-scheme:dark;--bg:#000;--card:#06110a;--ink:#00ff66;--dim:#4fd97f;--line:#14431f;--blue:#00ff66;--hero:#000}
 body{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace}
 .hero,.contact{background:linear-gradient(#00ff660d 1px,transparent 1px) 0 0/100% 4px,#000;border-bottom:1px solid var(--line)}
 .hero h1{color:var(--blue);text-shadow:0 0 14px #00ff6699}.hero p{color:var(--dim)}
@@ -48,7 +46,9 @@ h2::before{content:'> ';color:var(--blue);direction:ltr;unicode-bidi:isolate}
 .card,.stats,.chips span{border-radius:3px}.card:hover{border-color:var(--blue);box-shadow:0 0 16px #00ff6633}
 html{scrollbar-color:#00ff66 #000}
 @media(prefers-reduced-motion:reduce){.logo::after{animation:none}}
-@media print{:root,:root[data-theme]{--bg:#fff;--card:#fff;--ink:#000;--dim:#333;--line:#ccc;--blue:#06602a}.hero,.contact{background:#fff;color:#000}.hero h1{text-shadow:none}}
+img,.card,.job{max-width:100%;overflow-wrap:anywhere}
+@media(min-width:601px) and (max-width:900px){.stats{margin-inline:0}.stats span{font-size:12px}.g3{grid-template-columns:1fr 1fr}}
+@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--dim:#333;--line:#ccc;--blue:#06602a}.hero,.contact{background:#fff;color:#000}.hero h1{text-shadow:none}}
 
 </style></head><body>
 <header><div class="in"><a class="logo" href="#top">Ahmed Asiri</a><nav><a href="#about" data-en="About">نبذة</a><a href="#experience" data-en="Experience">الخبرات</a><a href="#skills" data-en="Skills">المهارات</a><a href="#contact" data-en="Contact">تواصل</a></nav>
@@ -81,6 +81,5 @@ const R=document.documentElement;let en=false;
 const els=[...document.querySelectorAll('[data-en]')];els.forEach(e=>e.dataset.ar=e.textContent);
 function toggleLang(){en=!en;R.lang=en?'en':'ar';R.dir=en?'ltr':'rtl';els.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.ar);document.getElementById('lg').textContent=en?'ع':'EN'}
 function theme(){const d=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;R.dataset.theme=d?'light':'dark';try{localStorage.setItem('theme',R.dataset.theme)}catch(e){}}
-try{const t=localStorage.getItem('theme');if(t)R.dataset.theme=t}catch(e){}
 
 toggleLang();</script></body></html>
